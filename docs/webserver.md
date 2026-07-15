@@ -108,6 +108,10 @@ cards for:
 - Saved Wi-Fi networks
 - OPDS servers
 
+On the dashboard firmware branch, the `Dashboard URL` setting is separate from
+saved OPDS servers. Use OPDS for books and `Dashboard URL` for a remote status
+image or manifest, for example a Home Assistant add-on.
+
 Passwords are accepted when adding or editing entries, but saved passwords are
 not returned by the API.
 

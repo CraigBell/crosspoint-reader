@@ -229,6 +229,9 @@ Types:
 | `string` | `value` |
 
 The font-family setting includes SD-card font families when they are installed.
+The dashboard firmware branch also exposes `dashboardUrl` as a string setting
+under the `Dashboard` category. This URL is independent from saved OPDS catalog
+servers.
 
 ### `POST /api/settings`
 
@@ -238,6 +241,15 @@ Applies a partial settings update from a JSON object.
 curl -X POST \
   -H "Content-Type: application/json" \
   -d '{"fontSize":2,"showHiddenFiles":1}' \
+  http://crosspoint.local/api/settings
+```
+
+Set a remote dashboard manifest or direct BMP URL:
+
+```bash
+curl -X POST \
+  -H "Content-Type: application/json" \
+  -d '{"dashboardUrl":"http://homeassistant.local:8787/x3/dashboard.json"}' \
   http://crosspoint.local/api/settings
 ```
 
@@ -345,6 +357,21 @@ curl -X POST \
   -H "Content-Type: application/json" \
   -d '{"name":"My Catalog","url":"http://calibre.local:8080/opds","username":"reader","password":"secret"}' \
   http://crosspoint.local/api/opds
+```
+
+Example split setup: keep books on a Mac OPDS server while the dashboard comes
+from a separate Home Assistant add-on:
+
+```bash
+curl -X POST \
+  -H "Content-Type: application/json" \
+  -d '{"name":"Mac Library","url":"http://macbook.local:8080/opds"}' \
+  http://crosspoint.local/api/opds
+
+curl -X POST \
+  -H "Content-Type: application/json" \
+  -d '{"dashboardUrl":"http://homeassistant.local:8787/x3/dashboard.json"}' \
+  http://crosspoint.local/api/settings
 ```
 
 ### `POST /api/opds/delete`

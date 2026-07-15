@@ -265,6 +265,10 @@ inline std::vector<SettingInfo> getSettingsList(const SdCardFontRegistry* regist
         // on next WiFi connect, which is useful when crossing time zones.
         SettingInfo::Toggle(StrId::STR_CLOCK_SYNCED, &CrossPointSettings::clockHasBeenSynced, "clockHasBeenSynced",
                             StrId::STR_CUSTOMISE_STATUS_BAR),
+        // Web-only dashboard settings. The button-driven SettingsActivity only
+        // displays the four core categories, so this category is browser-only.
+        SettingInfo::String(StrId::STR_DASHBOARD_URL, SETTINGS.dashboardUrl, sizeof(SETTINGS.dashboardUrl),
+                            "dashboardUrl", StrId::STR_DASHBOARD),
     };
     // Only show tilt page turn setting when the QMI8658 IMU is present (X3)
     if (halTiltSensor.isAvailable()) {
